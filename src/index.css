@@ -1,0 +1,549 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Definition of the design system. All colors, gradients, fonts, etc should be defined here. 
+All colors MUST be HSL.
+*/
+
+@layer base {
+  :root {
+    /* Dark dreamy background theme */
+    --background: 242 55% 20%; /* #1E1A4D */
+    --foreground: 45 100% 95%;
+
+    --card: 242 45% 25%;
+    --card-foreground: 45 100% 95%;
+
+    --popover: 242 45% 25%;
+    --popover-foreground: 45 100% 95%;
+
+    --primary: 45 100% 70%; /* Warm golden */
+    --primary-foreground: 242 55% 20%;
+
+    --secondary: 242 30% 35%;
+    --secondary-foreground: 45 100% 95%;
+
+    --muted: 242 30% 30%;
+    --muted-foreground: 45 50% 80%;
+
+    --accent: 25 100% 65%; /* Warm orange for fire */
+    --accent-foreground: 242 55% 20%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 45 100% 95%;
+
+    --border: 242 30% 35%;
+    --input: 242 30% 35%;
+    --ring: 45 100% 70%;
+
+    --radius: 0.75rem;
+
+    /* Candle specific colors */
+    --candle-wax: 40 85% 92%; /* Cream candle */
+    --candle-wick: 30 15% 25%; /* Dark wick */
+    --flame-core: 45 100% 60%; /* Bright flame center */
+    --flame-outer: 25 100% 50%; /* Orange flame outer */
+    --flame-blue: 220 100% 70%; /* Blue flame base */
+    --glow: 45 100% 70%; /* Golden glow */
+
+    /* Animation colors for fire effect */
+    --fire-primary: 45 100% 65%;
+    --fire-secondary: 25 100% 60%;
+    --fire-tertiary: 15 100% 55%;
+
+    --sidebar-background: 242 45% 25%;
+    --sidebar-foreground: 45 50% 80%;
+    --sidebar-primary: 45 100% 70%;
+    --sidebar-primary-foreground: 242 55% 20%;
+    --sidebar-accent: 242 30% 35%;
+    --sidebar-accent-foreground: 45 100% 95%;
+    --sidebar-border: 242 30% 35%;
+    --sidebar-ring: 45 100% 70%;
+  }
+
+  .dark {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 210 40% 98%;
+    --primary-foreground: 222.2 47.4% 11.2%;
+
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 212.7 26.8% 83.9%;
+    --sidebar-background: 240 5.9% 10%;
+    --sidebar-foreground: 240 4.8% 95.9%;
+    --sidebar-primary: 224.3 76.3% 48%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 3.7% 15.9%;
+    --sidebar-accent-foreground: 240 4.8% 95.9%;
+    --sidebar-border: 240 3.7% 15.9%;
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-hidden;
+    font-family: 'Dancing Script', cursive;
+  }
+}
+
+@layer components {
+  /* Candle flame animations */
+  .flame {
+    background: radial-gradient(circle, 
+      hsl(var(--flame-core)) 0%, 
+      hsl(var(--flame-outer)) 40%, 
+      hsl(var(--fire-tertiary)) 70%, 
+      transparent 100%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: flicker 0.8s ease-in-out infinite alternate, 
+               dance 2s ease-in-out infinite,
+               glow-pulse 1.5s ease-in-out infinite alternate;
+    filter: blur(0.5px);
+    position: relative;
+  }
+
+  .flame::before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 60%;
+    height: 80%;
+    background: radial-gradient(ellipse, 
+      hsl(var(--flame-core)) 0%, 
+      hsl(var(--fire-primary)) 30%, 
+      transparent 70%);
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    animation: inner-flicker 1.2s ease-in-out infinite alternate;
+  }
+
+  .flame-glow {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 200%;
+    height: 200%;
+    background: radial-gradient(circle, 
+      hsl(var(--glow) / 0.3) 0%, 
+      hsl(var(--fire-secondary) / 0.2) 30%, 
+      hsl(var(--fire-primary) / 0.1) 50%,
+      transparent 70%);
+    border-radius: 50%;
+    animation: glow-flicker 1.5s ease-in-out infinite alternate;
+    pointer-events: none;
+  }
+
+  .candle-body {
+    background: linear-gradient(to bottom, 
+      hsl(var(--candle-wax)) 0%, 
+      hsl(var(--candle-wax)) 85%, 
+      hsl(40 75% 88%) 100%);
+    border-radius: 0 0 8px 8px;
+    position: relative;
+  }
+
+  .candle-body::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 10%;
+    width: 80%;
+    height: 8px;
+    background: hsl(var(--candle-wax));
+    border-radius: 50%;
+    box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+  }
+
+  .wick {
+    background: hsl(var(--candle-wick));
+    border-radius: 50% 50% 0 0;
+    position: relative;
+  }
+
+  .wick::after {
+    content: '';
+    position: absolute;
+    top: -2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 6px;
+    height: 4px;
+    background: hsl(var(--candle-wick));
+    border-radius: 50% 50% 0 0;
+  }
+
+  .melted-wax {
+    position: absolute;
+    background: linear-gradient(to bottom, 
+      transparent 0%, 
+      hsl(var(--candle-wax)) 20%, 
+      hsl(40 75% 88%) 100%);
+    border-radius: 0 0 4px 4px;
+    animation: wax-drip 4s ease-in-out infinite;
+  }
+
+  .background-glow {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: radial-gradient(ellipse at center, 
+      hsl(var(--glow) / 0.15) 0%, 
+      hsl(var(--fire-secondary) / 0.08) 25%,
+      hsl(var(--fire-primary) / 0.04) 50%,
+      transparent 70%);
+    pointer-events: none;
+    animation: ambient-glow 3s ease-in-out infinite alternate;
+  }
+
+  .wish-text {
+    font-family: 'Dancing Script', cursive;
+    text-shadow: 0 0 20px hsl(var(--glow) / 0.6),
+                 0 0 40px hsl(var(--fire-primary) / 0.4),
+                 0 0 60px hsl(var(--fire-secondary) / 0.3);
+    animation: text-glow 2s ease-in-out infinite alternate;
+  }
+
+  /* Blow out animations */
+  .flame-blown {
+    animation: blow-out 0.8s ease-out forwards;
+  }
+
+  .smoke {
+    position: absolute;
+    background: linear-gradient(to top, 
+      hsl(0 0% 70% / 0.6) 0%, 
+      hsl(0 0% 80% / 0.4) 50%, 
+      transparent 100%);
+    border-radius: 50%;
+    animation: smoke-rise 3s ease-out forwards;
+  }
+
+  .confetti-container {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 40;
+  }
+
+  .confetti-piece {
+    position: absolute;
+    width: 10px;
+    height: 10px;
+    animation: confetti-fall linear infinite;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  .confetti-square {
+    border-radius: 2px;
+  }
+
+  .confetti-circle {
+    border-radius: 50%;
+  }
+
+  .confetti-triangle {
+    width: 0;
+    height: 0;
+    border-left: 5px solid transparent;
+    border-right: 5px solid transparent;
+    border-bottom: 10px solid;
+    background: transparent !important;
+  }
+
+  .birthday-card-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    z-index: 50;
+    position: relative;
+    perspective: 1000px;
+    animation: card-entrance 1.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .birthday-card {
+    width: 400px;
+    height: 500px;
+    background: hsl(var(--card));
+    border: 3px solid hsl(var(--primary));
+    border-radius: 16px;
+    box-shadow: 0 25px 50px hsl(var(--primary) / 0.3);
+    cursor: pointer;
+    transition: all 0.6s ease;
+    transform-style: preserve-3d;
+    position: relative;
+  }
+
+  .birthday-card:hover {
+    transform: translateY(-10px) scale(1.02);
+    box-shadow: 0 35px 70px hsl(var(--primary) / 0.4);
+  }
+
+  .birthday-card.opened {
+    cursor: default;
+    animation: card-open 1s ease-out forwards;
+  }
+
+  .card-front {
+    padding: 40px 30px;
+    text-align: center;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .card-title {
+    font-size: 48px;
+    color: hsl(var(--primary));
+    margin-bottom: 20px;
+    text-shadow: 0 0 20px hsl(var(--primary) / 0.5);
+  }
+
+  .card-subtitle {
+    font-size: 18px;
+    color: hsl(var(--primary));
+    opacity: 0.8;
+  }
+
+  .card-letter {
+    padding: 30px 25px;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    gap: 8px;
+  }
+
+  .letter-text {
+    font-size: 16px;
+    color: hsl(var(--primary));
+    line-height: 1.5;
+    margin-bottom: 12px;
+  }
+
+  .letter-signature {
+    font-size: 20px;
+    color: hsl(var(--primary));
+    font-weight: 600;
+  }
+
+  .back-button {
+    background: hsl(var(--primary));
+    color: hsl(var(--primary-foreground));
+    border: 2px solid hsl(var(--primary));
+    font-size: 16px;
+  }
+
+  .back-button:hover {
+    background: transparent;
+    color: hsl(var(--primary));
+  }
+
+}
+
+@layer utilities {
+  @keyframes flicker {
+    0% { transform: scale(1) rotate(-1deg); }
+    50% { transform: scale(1.05) rotate(1deg); }
+    100% { transform: scale(0.98) rotate(-0.5deg); }
+  }
+
+  @keyframes dance {
+    0%, 100% { transform: translateX(0) skewX(0deg); }
+    25% { transform: translateX(-2px) skewX(-2deg); }
+    50% { transform: translateX(0) skewX(1deg); }
+    75% { transform: translateX(2px) skewX(-1deg); }
+  }
+
+  @keyframes inner-flicker {
+    0% { opacity: 0.8; transform: translate(-50%, -50%) scale(0.9); }
+    100% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+  }
+
+  @keyframes glow-pulse {
+    0% { filter: blur(0.5px) brightness(1); }
+    100% { filter: blur(1px) brightness(1.2); }
+  }
+
+  @keyframes glow-flicker {
+    0% { opacity: 0.4; transform: translate(-50%, -50%) scale(0.9); }
+    100% { opacity: 0.7; transform: translate(-50%, -50%) scale(1.1); }
+  }
+
+  @keyframes ambient-glow {
+    0% { opacity: 0.6; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes text-glow {
+    0% { opacity: 0.8; }
+    100% { opacity: 1; }
+  }
+
+  @keyframes wax-drip {
+    0%, 90% { height: 0; opacity: 0; }
+    95% { height: 8px; opacity: 0.7; }
+    100% { height: 12px; opacity: 1; }
+  }
+
+  @keyframes blow-out {
+    0% { 
+      opacity: 1; 
+      transform: scale(1) translateX(0); 
+    }
+    30% { 
+      opacity: 0.7; 
+      transform: scale(1.2) translateX(10px) skewX(15deg); 
+    }
+    70% { 
+      opacity: 0.3; 
+      transform: scale(0.8) translateX(20px) skewX(25deg); 
+    }
+    100% { 
+      opacity: 0; 
+      transform: scale(0.3) translateX(30px) skewX(35deg); 
+    }
+  }
+
+  @keyframes smoke-rise {
+    0% { 
+      opacity: 0.7; 
+      transform: translateY(0) scale(0.5); 
+    }
+    50% { 
+      opacity: 0.4; 
+      transform: translateY(-20px) scale(0.8); 
+    }
+    100% { 
+      opacity: 0; 
+      transform: translateY(-60px) scale(1.2); 
+    }
+  }
+
+  @keyframes confetti-fall {
+    0% {
+      transform: translateY(-100vh) rotate(0deg);
+      opacity: 1;
+    }
+    50% {
+      opacity: 1;
+    }
+    100% {
+      transform: translateY(100vh) rotate(720deg);
+      opacity: 0;
+    }
+  }
+
+  @keyframes card-entrance {
+    0% {
+      opacity: 0;
+      transform: scale(0.5) translateY(100px) rotateY(-30deg);
+    }
+    60% {
+      opacity: 0.8;
+      transform: scale(1.05) translateY(-10px) rotateY(5deg);
+    }
+    100% {
+      opacity: 1;
+      transform: scale(1) translateY(0) rotateY(0deg);
+    }
+  }
+
+  @keyframes card-open {
+    0% {
+      transform: scale(1);
+    }
+    50% {
+      transform: scale(1.1);
+    }
+    100% {
+      transform: scale(1);
+    }
+  }
+
+  /* Photo Strip Styles */
+  .photo-strip {
+    width: 120px;
+    background: linear-gradient(to bottom, #f8f8f8, #e8e8e8);
+    border: 2px solid #ddd;
+    border-radius: 8px;
+    padding: 8px 4px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .photo-strip-header,
+  .photo-strip-footer {
+    height: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .strip-holes {
+    display: flex;
+    gap: 8px;
+  }
+
+  .hole {
+    width: 6px;
+    height: 6px;
+    background: #666;
+    border-radius: 50%;
+  }
+
+  .photo-frame {
+    width: 100%;
+    height: 80px;
+    margin: 4px 0;
+    border: 2px solid #fff;
+    border-radius: 4px;
+    overflow: hidden;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .photo-frame img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+  }
+}
